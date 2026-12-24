@@ -330,7 +330,7 @@ function value(c){
 }
 function key(c){return [c.s,c.i,c.p,c.n||0].join('|')}
 function unkey(k){var a=k.split('|');return {s:a[0],i:+a[1],p:a[2],n:+a[3]}}
-function $$(n){return n>=1000?'$'+Math.round(n).toLocaleString():'$'+(n>=100?Math.round(n):n.toFixed(2))}
+function $$(n){if(n===Infinity)return 'unlimited';return n>=1000?'$'+Math.round(n).toLocaleString():'$'+(n>=100?Math.round(n):n.toFixed(2))}
 
 /* ---------- formats ---------- */
 var FM={
@@ -560,7 +560,7 @@ function shopH(){
 }
 /* ---------- PSA grading ---------- */
 var GW={10:'GEM MT',9:'MINT',8:'NM-MT',7:'NM',6:'EX-MT',5:'EX',4:'VG-EX',3:'VG',2:'GOOD',1:'POOR'};
-var TIERS=[['bulk','Bulk',31.99,500,'90 to 110 business days',15],['value','Value',39.99,500,'75 to 85 business days',0],['standard','Standard',59.99,1000,'60 to 70 business days',0],['priority','Priority',79.99,1500,'40 to 50 business days',0],['express','Express',199,2500,'20 to 30 business days',0],['sexpress','Super Express',349,5000,'10 to 15 business days',0],['premier','Premier',599,10000,'7 to 10 business days',0]];
+var TIERS=[['bulk','Bulk',31.99,500,'90 to 110 business days',15],['value','Value',39.99,500,'75 to 85 business days',0],['standard','Standard',59.99,1000,'60 to 70 business days',0],['priority','Priority',79.99,1500,'40 to 50 business days',0],['express','Express',199,2500,'20 to 30 business days',0],['sexpress','Super Express',349,5000,'10 to 15 business days',0],['premier','Premier',599,Infinity,'7 to 10 business days',0]];
 var GD_BASE=[.31,.52,.11,.04,.012,.005,.003,.0,.0,0],GD_HIT=[.27,.51,.14,.05,.02,.006,.004,0,0,0];
 function tierOf(id){return TIERS.filter(function(t){return t[0]===id})[0]||TIERS[1]}
 function wearTicks(k){return 0}
